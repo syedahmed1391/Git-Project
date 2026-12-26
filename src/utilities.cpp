@@ -6,11 +6,15 @@
 #include <direct.h>
 #include <sys/stat.h>
 
+void print ( std::string context ) {
+    std::cout << context;
+}
+
 bool createDirectory ( const std::string& path ) {
     
     // 1.checking whether the path is empty
     if ( path.empty( ) ) {
-        std::cout << "Error: Directory path cannot be empty.\n";
+        print ( "Error: Directory path cannot be empty.\n" );
         return false;
     }
 
@@ -24,17 +28,17 @@ bool createDirectory ( const std::string& path ) {
             return true;
         }
 
-        std::cout << "Error: A file already exists at this path.\n";
+        print ( "Error: A file already exists at this path.\n" );
         return false;
     }
     else if ( errno != ENOENT ) {
-        std::cout << "Error: Unable to inspect directory path.\n";
+        print ( "Error: Unable to inspect directory path.\n" );
         return false;
     }
 
     // 3.creating the directory
     if ( _mkdir( path.c_str( ) ) != 0 ) {
-        std::cout << "Error: Failed to create directory.\n";
+        print ( "Error: Failed to create directory.\n" );
         return false;
     }
 
@@ -45,7 +49,7 @@ bool createFile ( const std::string& path , const std::string& content ) {
     
     // 1.checking path is empty
     if ( path.empty( ) ) {
-        std::cout << "Error: Path can't be empty\n";
+        print ( "Error: Path can't be empty\n" );
         return false;
     }
 
@@ -53,11 +57,11 @@ bool createFile ( const std::string& path , const std::string& content ) {
     struct stat pathInfo;
 
     if ( stat( path.c_str( ) , &pathInfo ) == 0 ) {
-        std::cout << "Error: A file or directory already exists at this path.\n";
+        print ( "Error: A file or directory already exists at this path.\n" );
         return false;
     }
     else if ( errno != ENOENT ) {
-        std::cout << "Error: Unable to inspect file path.\n";
+        print ( "Error: Unable to inspect file path.\n" );
         return false;
     }
 
@@ -65,7 +69,7 @@ bool createFile ( const std::string& path , const std::string& content ) {
     std::ofstream newFile ( path );
 
     if ( !newFile.is_open( ) ) {
-        std::cout << "Error: Failed to create file.\n";
+        print ( "Error: Failed to create file.\n" );
         return false;
     }
 
@@ -73,7 +77,7 @@ bool createFile ( const std::string& path , const std::string& content ) {
     newFile << content;
 
     if ( !newFile.good( ) ) {
-        std::cout << "Error: Failed to write content to file.\n";
+        print ( "Error: Failed to write content to file.\n" );
         newFile.close();
         return false;
     }
@@ -82,7 +86,7 @@ bool createFile ( const std::string& path , const std::string& content ) {
     newFile.close();
     
     if ( newFile.fail( ) ) {
-        std::cout << "Error: Failed to close file properly.\n";
+        print ( "Error: Failed to close file properly.\n" );
         return false;
     }
 
