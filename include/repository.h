@@ -49,9 +49,13 @@ struct Repository
     int branches_capacity = 0;
 };
 
+// print function
+void print ( std::string context );
 // Initializes a new Mini Git repository
 bool initializeRepository ( Repository& repo );
 // Validate Repository
 bool validateRepository ( const std::string& path );
+// Initializes repository data
+bool initializeRepositoryData ( Repository& repo );
 
 #endif
