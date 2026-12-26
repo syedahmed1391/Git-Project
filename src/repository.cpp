@@ -2,8 +2,13 @@
 #include "repository.h"
 
 #include <iostream>
+#include <new>
 #include <cerrno>
 #include <sys/stat.h>
+
+void print ( std::string context ) {
+    std::cout << context;
+}
 
 // Checks whether an existing Mini Git repository has the required structure
 bool validateRepository ( const std::string& path ) {
@@ -12,13 +17,13 @@ bool validateRepository ( const std::string& path ) {
     struct stat pathInfo;
 
     if ( stat ( path.c_str( ) , &pathInfo ) != 0 ) {
-        std::cout << "Error: Unable to inspect repository directory.\n";
+        print ( "Error: Unable to inspect repository directory.\n" );
         return false;
     }
 
     // 2. Check whether the repository path is a directory
     if ( !S_ISDIR ( pathInfo.st_mode ) ) {
-        std::cout << "Error: .minigit exists but is not a directory.\n";
+        print ( "Error: .minigit exists but is not a directory.\n" );
         return false;
     }
 
@@ -30,17 +35,17 @@ bool validateRepository ( const std::string& path ) {
     struct stat fileInfo;
 
     if ( stat ( headPath.c_str( ) , &fileInfo ) != 0 || !S_ISREG( fileInfo.st_mode ) ) {
-        std::cout << "Error: HEAD.txt is missing or is not a regular file.\n";
+        print ( "Error: HEAD.txt is missing or is not a regular file.\n" );
         return false;
     }
 
     if ( stat ( branchesPath.c_str( ) , &fileInfo ) != 0 || !S_ISREG( fileInfo.st_mode ) ) {
-        std::cout << "Error: branches.txt is missing or is not a regular file.\n";
+        print ( "Error: branches.txt is missing or is not a regular file.\n" );
         return false;
     }
 
     if ( stat ( commitsFilePath.c_str( ) , &fileInfo ) != 0 || !S_ISREG( fileInfo.st_mode ) ) {
-        std::cout << "Error: commits.txt is missing or is not a regular file.\n";
+        print ( "Error: commits.txt is missing or is not a regular file.\n" );
         return false;
     }
 
@@ -51,14 +56,39 @@ bool validateRepository ( const std::string& path ) {
     struct stat directoryInfo;
 
     if ( stat ( stagingPath.c_str( ) , &directoryInfo ) != 0 || !S_ISDIR( directoryInfo.st_mode ) ) {
-        std::cout << "Error: staging directory is missing or invalid.\n";
+        print ( "Error: staging directory is missing or invalid.\n" );
         return false;
     }
 
     if ( stat ( commitsPath.c_str( ) , &directoryInfo ) != 0 || !S_ISDIR( directoryInfo.st_mode ) ) {
-        std::cout << "Error: commits directory is missing or invalid.\n";
+        print ( "Error: commits directory is missing or invalid.\n" );
         return false;
     }
+
+    return true;
+}
+
+bool initializeRepositoryData ( Repository& repo ) {
+
+    // main branch is set to main
+    repo.currentBranch = "main";
+
+    try {
+       // branch array
+       repo.branches = new Branch[1];
+    }
+    catch( const std::bad_alloc& ) {
+        print ( "Error: Unable to allocate memory for branches.\n" );
+        return false;
+    }
+
+    // updating the counts of branches
+    repo.branches_count = 1;
+    repo.branches_capacity = 1;
+
+    // initialize the  first element of branchName and commitID
+    repo.branches[0].branchName = "main";
+    repo.branches[0].latestCommitID = 0;
 
     return true;
 }
@@ -66,12 +96,12 @@ bool validateRepository ( const std::string& path ) {
 bool initializeRepository ( Repository& repo ) {
     
     // Ask the user for the project folder path
-    std::cout << "Enter the project folder path: ";
+    print ( "Enter the project folder path: " );
     std::getline ( std::cin , repo.repositoryPath );
 
     // Check for empty input
     if ( repo.repositoryPath.empty( ) ) {
-        std::cout << "Error: Path cannot be empty.\n";
+        print ( "Error: Path cannot be empty.\n" );
         return false;
     }
 
@@ -79,13 +109,13 @@ bool initializeRepository ( Repository& repo ) {
     struct stat pathInfo;
 
     if ( stat ( repo.repositoryPath.c_str( ) , &pathInfo ) != 0 ) {
-        std::cout << "Error: Folder does not exist or cannot be accessed.\n";
+        print ( "Error: Folder does not exist or cannot be accessed.\n" );
         return false;
     }
 
     // Check whether the path is a directory
     if ( !S_ISDIR ( pathInfo.st_mode ) ) {
-        std::cout << "Error: The given path is not a directory.\n";
+        print ( "Error: The given path is not a directory.\n" );
         return false;
     }
 
@@ -103,15 +133,15 @@ bool initializeRepository ( Repository& repo ) {
 
     if ( stat ( miniGitPath.c_str( ) , &miniGitInfo ) == 0 ) {
         if ( validateRepository ( miniGitPath ) ) {
-             std::cout << "A valid Mini Git repository already exists.\n";
+            print ( "A valid Mini Git repository already exists.\n" );
         }
         else {
-            std::cout << "The existing Mini Git repository is incomplete or damaged.\n";
+            print ( "The existing Mini Git repository is incomplete or damaged.\n" );
         }
         return false;
     }
     else if ( errno != ENOENT ) {
-        std::cout << "Error: Unable to inspect the .minigit path.\n";
+        print ( "Error: Unable to inspect the .minigit path.\n" );
         return false;
     }
 
@@ -125,12 +155,12 @@ bool initializeRepository ( Repository& repo ) {
     std::string commitsPath = miniGitPath + "/commits";
 
     if ( !createDirectory( stagingPath ) ) {
-        std::cout << "Error: Failed to create staging directory.\n";
+        print ( "Error: Failed to create staging directory.\n" );
         return false;
     }
 
     if ( !createDirectory( commitsPath ) ) {
-        std::cout << "Error: Failed to create commits directory.\n";
+        print ( "Error: Failed to create commits directory.\n" );
         return false;
     }
 
@@ -153,6 +183,10 @@ bool initializeRepository ( Repository& repo ) {
         return false;
     }
 
-    std::cout << "\nMini Git repository directory created successfully!\n";
+    if ( !initializeRepositoryData ( repo ) ) {
+    return false;
+    }
+
+    print ( "\nMini Git repository directory created successfully!\n" );
     return true;
 }
