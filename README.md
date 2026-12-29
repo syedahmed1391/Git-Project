@@ -292,8 +292,6 @@ It implements a simplified subset of version control concepts for learning and a
 
 ---
 
-\<p align="center">
-&#x20; \<b>Built with 💻, ☕, and a lot of debugging.\</b>
-&#x20; \<br>
-&#x20; \<i>Mini Git — Small Project, Big Concepts. 🚀\</i>
-\</p>
+&#x20; Built with 💻, ☕, and a lot of debugging.
+&#x20;
+&#x20; Mini Git — Small Project, Big Concepts. 🚀
