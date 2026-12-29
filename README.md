@@ -1,8 +1,12 @@
 # 🗂️ Mini Git — A Lightweight Version Control System in C++
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Language-C%2B%2B-blue?logo=c%2B%2B](https://img.shields.io/badge/Language-C%2B%2B-blue?logo=c%2B%2B)" alt="C++">   \<img src="[https://img.shields.io/badge/Standard-C%2B%2B17-blue](https://img.shields.io/badge/Standard-C%2B%2B17-blue)" alt="C++17">   \<img src="[https://img.shields.io/badge/Platform-Windows-lightgrey?logo=windows](https://img.shields.io/badge/Platform-Windows-lightgrey?logo=windows)" alt="Windows">   \<img src="[https://img.shields.io/badge/Status-In%20Development-orange](https://img.shields.io/badge/Status-In%20Development-orange)" alt="In Development">   \<img src="[https://img.shields.io/badge/Project-Academic-purple](https://img.shields.io/badge/Project-Academic-purple)" alt="Academic Project"> \</p>
+![C++](https://img.shields.io/badge/Language-C%2B%2B-blue?logo=c%2B%2B)
+![C++17](https://img.shields.io/badge/Standard-C%2B%2B17-blue)
+![Windows](https://img.shields.io/badge/Platform-Windows-lightgrey?logo=windows)
+![In Development](https://img.shields.io/badge/Status-In%20Development-orange)
+![Academic Project](https://img.shields.io/badge/Project-Academic-purple)
 
-\<p align="center">   \<b>Understand Version Control. Build It From Scratch. 🚀\</b> \</p>
+**Understand Version Control. Build It From Scratch. 🚀**
 
 ---
 
