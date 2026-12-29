@@ -1,23 +1,54 @@
 #include <iostream>
+#include <string>
+
 #include "repository.h"
-#include "utilities.h"
+#include "file_manager.h"
 
 int main()
 {
     Repository repo;
 
-    print ( "===== Mini Git Initialization Test =====\n\n" );
+    // Set the test project directory
+    repo.repositoryPath = "test_project";
 
-    bool result = initializeRepository(repo);
+    std::string filename;
 
-    if (result)
+    std::cout << "========== Mini Git File Tracking Test ==========\n";
+
+    while (true)
     {
-        print ( "\nTest passed: Project folder is valid and ready!\n" );
+        std::cout << "\nEnter filename to track (or 'exit' to quit): ";
+        std::getline(std::cin, filename);
+
+        if (filename == "exit")
+        {
+            break;
+        }
+
+        if (addFile(repo, filename))
+        {
+            std::cout << "File tracking successful!\n";
+        }
+        else
+        {
+            std::cout << "File tracking failed!\n";
+        }
+
+        std::cout << "\nTracked files: " << repo.files_count << '\n';
+        std::cout << "Array capacity: " << repo.files_capacity << '\n';
     }
-    else
+
+    // Display tracked files
+    std::cout << "\n========== Tracked Files ==========\n";
+
+    for (int i = 0; i < repo.files_count; i++)
     {
-        print ( "\nTest result: Initialization validation failed.\n" );
+        std::cout << i + 1 << ". "
+                  << repo.files[i].filename << '\n';
     }
+
+    // Release dynamically allocated memory
+    delete[] repo.files;
 
     return 0;
 }
